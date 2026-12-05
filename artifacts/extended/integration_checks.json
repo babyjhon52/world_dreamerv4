@@ -1,0 +1,8 @@
+{
+  "phase3_reference_identity": true,
+  "forecast_clean_identity": true,
+  "timestamp_hold_clean_identity": true,
+  "bc_reference_identity": true,
+  "prediction_rng_isolated": true,
+  "prediction_shape_finite": true
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "primary_tests": 24,
+  "primary_families": {
+    "history_robustness_interaction": 18,
+    "learned_prediction_minus_hold": 6
+  },
+  "correction": "Holm jointly across all 24 primary tests",
+  "bootstrap_seed_units": true,
+  "bootstrap_resamples": 20000,
+  "bootstrap_rng_seed": 20261108,
+  "code": {
+    "analyze.py": "b0ea69986ccb52a31cb41156058c285b4e650197dfb86d2821023815e4cdb9fd",
+    "notebook.py": "9a0a0c3ec609b1a2f2ca8b2f3717738f99090be6c40d0fb214cc96cac17d5676",
+    "PROTOCOL.md": "98834917821b84017ffdddb01f188af719ddee7cba6a8d9fd0c6704bcbe9cb99"
+  },
+  "preregistered_before_extended_data": true
+}

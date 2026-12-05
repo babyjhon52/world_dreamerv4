@@ -1,0 +1,23 @@
+{
+  "weights_revision": "46d2023edb0670ed87294cb36920be4b9f046f90",
+  "files": [
+    {
+      "file": "ball_in_cup/corrected/tokenizer.pt",
+      "sha256": "596e1dfa4cd56299517f54a036adad84a48a372fb7cb63f00eb702616639a885",
+      "bytes": 299818123,
+      "url": "https://huggingface.co/vijayabhaskarev/dreamer-v4/resolve/46d2023edb0670ed87294cb36920be4b9f046f90/ball_in_cup/corrected/tokenizer.pt"
+    },
+    {
+      "file": "ball_in_cup/corrected/phase2/draw10_epoch40.pt",
+      "sha256": "547626e1dbf8a949159d4a3e80470128d1c6955d9fe0bf4d1b47046f41879b73",
+      "bytes": 506722454,
+      "url": "https://huggingface.co/vijayabhaskarev/dreamer-v4/resolve/46d2023edb0670ed87294cb36920be4b9f046f90/ball_in_cup/corrected/phase2/draw10_epoch40.pt"
+    },
+    {
+      "file": "ball_in_cup/corrected/phase3/draw10_seed1_final.pt",
+      "sha256": "ee64e87f8f1d2c00c13b313773bde20425aa19d5cfe8ac80855a671f99f2ce8d",
+      "bytes": 7033949,
+      "url": "https://huggingface.co/vijayabhaskarev/dreamer-v4/resolve/46d2023edb0670ed87294cb36920be4b9f046f90/ball_in_cup/corrected/phase3/draw10_seed1_final.pt"
+    }
+  ]
+}

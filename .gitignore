@@ -1,0 +1,12 @@
+.venv*/
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+/weights/
+/runs/
+# The root README is the only project document tracked here.
+*.md
+!/README.md
+*.docx
+*.pdf

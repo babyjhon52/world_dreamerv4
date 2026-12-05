@@ -1,0 +1,15 @@
+{
+ "status": "complete",
+ "identity": "bfd051d3132ec1d34ae9ed2a61c5a7b30157ce4dd9fd8ac53de2519574f58eba",
+ "expected": 970,
+ "completed": 970,
+ "workers": 3,
+ "started_at": "2026-11-08T10:55:20.803299+00:00",
+ "last": {
+  "key": "phase3_timestamp_hold_dropout_0.5_s109_r1",
+  "return_": 476.0,
+  "wall_seconds": 86.1557752500521
+ },
+ "wall_seconds": 31118.94778454106,
+ "finished_at": "2026-11-08T19:34:00.562749+00:00"
+}

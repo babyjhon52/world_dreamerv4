@@ -1,0 +1,23 @@
+{
+  "technical_only": true,
+  "checks": [
+    {
+      "condition": "observation_delay",
+      "level": 4,
+      "length": 128,
+      "forecast_calls": 496,
+      "max_context": 16,
+      "max_age": 4,
+      "wall_seconds": 225.12278154096566
+    },
+    {
+      "condition": "dropout",
+      "level": 0.5,
+      "length": 128,
+      "forecast_calls": 68,
+      "max_context": 16,
+      "max_age": 7,
+      "wall_seconds": 71.44841924996581
+    }
+  ]
+}

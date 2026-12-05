@@ -1,0 +1,10 @@
+# Direct dependencies for the frozen CPU evaluation and statistics.
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.1.2
+scipy==1.17.1
+dm-control==1.0.34
+mujoco==3.3.7
+pillow==11.0.0
+matplotlib==3.11.2
+wandb==0.31.0

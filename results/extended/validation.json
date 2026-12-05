@@ -1,0 +1,10 @@
+{
+ "identity": "bfd051d3132ec1d34ae9ed2a61c5a7b30157ce4dd9fd8ac53de2519574f58eba",
+ "episodes": 970,
+ "all_full_length": true,
+ "all_reward_sums_valid": true,
+ "all_action_fifos_valid": true,
+ "all_delivery_timestamps_causal": true,
+ "seed_clustered": true,
+ "final_report": true
+}

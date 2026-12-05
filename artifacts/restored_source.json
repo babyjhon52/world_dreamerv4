@@ -1,0 +1,50 @@
+{
+  "commit": "7002eed45c228bc04a7fc37883333c62bdd58233",
+  "url": "https://codeload.github.com/vijayabhaskar-ev/dreamer_v4/tar.gz/7002eed45c228bc04a7fc37883333c62bdd58233",
+  "archive_sha256": "2a319e2eecad5cea705180e3f586d7c75d264a1a27fe8e0b8fef4194f5b52550",
+  "patches": {
+    "_env_setup.py": {
+      "upstream_sha256": "07feec0d53a8fb8d3a82f69c5aa35f04d58546b3b8ad2fd79ab0c29651cbc140",
+      "reason": "Allow workspace-local temporary files through DREAMER_TMP_DIR"
+    }
+  },
+  "files": {
+    "LICENSE": "77ad40735802f9df73449855dcdb485d140883e369f9d0706e6f6e5dc31e69aa",
+    "_env_setup.py": "5226353972270bde0836050e072da110bb566f100b22c81b745162d46f4dd8cb",
+    "convert_hansen_to_npz.py": "2e9eef81edbef5c239eeb6a7bddac49ec2b038875a4c9bd8afb5faa5030071c7",
+    "device_utils.py": "cfa58120cbb5beef289d45ce5e8a3a6e6c7a4ef8170ee02870a556ae8e5d1b65",
+    "dynamics/__init__.py": "2069642ed0887e49564a474acc518c726bb909230766dca24b6bbf1c443b96e7",
+    "dynamics/config.py": "0f2892cc64258d0a526849130f32c858792fba4521e7d4e0c62f4fe8bcb6828f",
+    "dynamics/dynamic_block.py": "8095304a77528b012bad76088d44eaba335d16e0c2699be90d25296acaba3d5e",
+    "dynamics/dynamic_model.py": "0d5c9c05d63240e73cfc9a9db57c611a7b180ab62eb01a3af49f760acb20d034",
+    "dynamics/embedding.py": "3ab79aa0cba4605c17c81155e52ced3237dd06f7583eb89597c2b407604823d8",
+    "dynamics/evaluate_agent.py": "d032c099c8ee584afbba2e953023868ee5e9d8fb3309b9c9188801cad4c72d19",
+    "dynamics/evaluate_dynamics.py": "9e0261857957c7ac0364b89e8916e8725fb055dc5e929363d2961fe506b192e0",
+    "dynamics/evaluate_env.py": "b1521013811d764a5d68358ec4263501dc05462a8c98435900d6ad91a966357e",
+    "dynamics/flow_matching.py": "7e140861b4eeca5d6f609421b268da486b3151efe770629aa4fb8ff13cf8192b",
+    "dynamics/train_agent.py": "17de09cd7d19a24e8d2f0aee82bf703c9a37189642e8c6777d687671740e980c",
+    "dynamics/train_dynamics.py": "3b5253fddad9f10183bab298fa96ac931ee3d17432df3c396dab6eaca1f6a578",
+    "dynamics/trainer.py": "f1de7c2150545a5c671de891715a7c31582e6e73fd3e2cb34fb9f1bb38939b82",
+    "generate_dataset.py": "4a460a790f82c6d92cd1f9fd106314ec4dc9fe1ceffa65462d407ed5cada39ba",
+    "heads.py": "a1728b4c6c89c77affa0495bf21af1550b5b9fb7d203de069f277329d756f0d7",
+    "imagination/__init__.py": "5a9d064de57c3fff2ed88cae5939f5ddc9e2edf0d87fb1a6b1b9100d228ce85d",
+    "imagination/algorithms.py": "63a7fe9b4d1cb4058b5fd582e1dd050040b892b8f4151beef52ff9427d70e095",
+    "imagination/config.py": "f8604ec77b6e794bd157ab6bc253351c5a0efa67d64df028b05cd091b07436ec",
+    "imagination/rollout.py": "db3b63a354241b45ac2f93b8d1732d7fd89526dc29d9692454b68b95863198e3",
+    "imagination/train_imagination.py": "97f13c4cbc55e02d2de71acbccfb4d3c759036f6c45710b5f31a494eb5053e1c",
+    "imagination/trainer.py": "14e2e6047fa04cf1a74820fe60157e0c85ee11972a8f06a6c042ec62ce2bb0a9",
+    "mock_data.py": "2a151fbd11ab902442a7b3cd5aa419d3751c2aa99cf13f14edbbb0c9eebe3973",
+    "tokenizer/__init__.py": "7ebfc53eec34f1e66e0404c7c36fe52606c93ee473364d63b52aad30fb37357d",
+    "tokenizer/config.py": "90c016158682149f39a05ea9fb9bc692cc01040ba28405aa9dc698d0d0964af4",
+    "tokenizer/dataset.py": "ad1e80f97c93acdfc049513a515146bb1888bd622168e7c0d157c87e816ed66b",
+    "tokenizer/evaluate_tokenizer.py": "c63e69b0037c4b4e862d2575e1b62cee79ef5bb7a2d058e20dae7b5050a86ac3",
+    "tokenizer/layers.py": "dbab46117a4141267985bc739fbbd88bd0787ab914386163d08127e8de9c88b4",
+    "tokenizer/losses.py": "abbe5d15332c7da810c228eee178012624c1ac5aab451184baea3f3f807364ef",
+    "tokenizer/masking.py": "d039c955073b504919f894804f99e51bb01f932c76511f9af466eaeb3b6bf1da",
+    "tokenizer/metrics.py": "4e56bb48d604c843e848e052a9c3f2492bfbd1f78febf0703273b9c57778fbe7",
+    "tokenizer/tokenizer.py": "1b95be13f2617c09741ae7baf8427f6d36d206582f02288e869f1c9fbe55c4d5",
+    "tokenizer/train_tokenizer.py": "2bd3da4a3193b555c7872d424962f7bd566b54a36a20eba2d8278790d4c3faa9",
+    "tokenizer/trainer.py": "055e95d1f03e8a8356f49456d89c3df1f1d39a0e88bb8e2c97756ce88fc41b38",
+    "wandb_utils.py": "ed03847b13f84c40f538c7cea5a0f7595a1709337287512f861d326f1854a0f0"
+  }
+}
