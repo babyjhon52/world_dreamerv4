@@ -161,9 +161,17 @@ def main():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    styles=[('phase3','history','RL + history'),('bc','history','BC + history'),
-            ('phase3','single_frame','RL + single frame'),('phase3','forecast','RL + forecast'),
-            ('phase3','timestamp_hold','RL + timestamp hold')]
+    styles=[('phase3','history','RL с историей'),('bc','history','BC с историей'),
+            ('phase3','single_frame','RL с одним кадром'),('phase3','forecast','RL с прогнозом'),
+            ('phase3','timestamp_hold','RL с удержанием')]
+    labels = {
+        'observation_delay': ('Задержка кадра', 'Миллисекунды'),
+        'dropout': ('Пропуск кадра', 'Вероятность'),
+        'gaussian': ('Шум', 'σ в шкале [0, 1]'),
+        'blur': ('Размытие', 'σ в пикселях'),
+        'occlusion': ('Перекрытие', 'Доля площади'),
+        'action_delay': ('Задержка команды', 'Миллисекунды'),
+    }
     fig,axes=plt.subplots(2,3,figsize=(15,8),sharey=True)
     indexed={s['key']:s for s in summaries}
     for ax,(kind,levels) in zip(axes.flat,LEVELS.items()):
@@ -182,17 +190,27 @@ def main():
             high=np.array([p[1]['mean_ci95'][1] for p in points])
             ax.plot(x,y,'o-',label=label)
             ax.fill_between(x,low,high,alpha=.12)
-        xlabel={'observation_delay':'Delay (decisions; 40 ms each)',
-                'action_delay':'Delay (decisions; 40 ms each)',
-                'gaussian':'Noise sigma [0,1]', 'blur':'Blur sigma (pixels)',
-                'occlusion':'Nominal masked area fraction','dropout':'Frame loss probability'}[kind]
-        ax.set(title=kind,ylabel='Real episode return',xlabel=xlabel,
+        title, unit = labels[kind]
+        ticks = [0]+levels
+        if kind in ('observation_delay', 'action_delay'):
+            tick_labels = [str(int(level*40)) for level in ticks]
+        else:
+            tick_labels = [f'{level:g}'.replace('.', ',') for level in ticks]
+        ax.set_xticks(ticks, tick_labels)
+        ax.set(title=title, xlabel=unit,
                ylim=(-1,2*protocol['max_steps']+1) if technical else (-20,1020))
-        ax.grid(alpha=.2)
-    axes[0,0].legend(fontsize=8)
-    fig.suptitle(f"TECHNICAL SMOKE ONLY: {protocol['max_steps']} decisions; not quality results" if technical
-        else f"Extended robustness: {len(protocol['seeds'])} seeds; intervals resample seeds, not steps/repeats")
-    fig.tight_layout()
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.spines[['bottom', 'left']].set_color('#9CA3AF')
+        ax.tick_params(length=3, color='#9CA3AF')
+        ax.set_axisbelow(True)
+        ax.grid(axis='y', color='#E5E7EB', linewidth=.6)
+    fig.supylabel('Суммарная награда', x=.025)
+    handles, names = axes[0,0].get_legend_handles_labels()
+    fig.legend(handles, names, ncols=len(names), loc='lower center', frameon=False,
+               bbox_to_anchor=(.5, .012))
+    if technical:
+        fig.suptitle(f'Технический прогон, {protocol["max_steps"]} решений')
+    fig.tight_layout(rect=(.035, .055, 1, .95 if technical else 1))
     figure='technical_robustness' if technical else 'robustness'
     fig.savefig(folder/f'{figure}.png',dpi=160)
     fig.savefig(folder/f'{figure}.svg')

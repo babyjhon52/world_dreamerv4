@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from manim import (
-    LEFT, RIGHT, UP, ImageMobject, Line, RoundedRectangle,
+    LEFT, RIGHT, UP, ImageMobject, RoundedRectangle,
     Scene, Text,
 )
 from PIL import Image
@@ -19,7 +19,7 @@ CYAN, BLUE, ORANGE = '#63D6C6', '#76A9FF', '#FF9A82'
 
 def label(value, size=26, color=WHITE, bold=False):
     return Text(value, font='Sans', font_size=size, color=color,
-                weight='BOLD' if bold else 'NORMAL')
+                weight='SEMIBOLD' if bold else 'NORMAL')
 
 
 def panel(width, height, point):
@@ -32,24 +32,21 @@ def at(x, y):
     return x * RIGHT + y * UP
 
 
-def heading(scene, eyebrow, title, subtitle):
-    items = [
-        label(eyebrow, 19, CYAN, True),
-        label(title, 47, WHITE, True),
-        label(subtitle, 21, MUTED),
-    ]
-    for item, y in zip(items, [3.47, 2.85, 2.22]):
-        item.move_to(at(-6.48, y), aligned_edge=LEFT)
-    scene.add(*items)
+def heading(scene, title, subtitle):
+    scene.add(
+        label(title, 47, WHITE, True).move_to(at(-6.48, 3.15), aligned_edge=LEFT),
+        label(subtitle, 21, MUTED).move_to(at(-6.48, 2.47), aligned_edge=LEFT),
+    )
 
 
 class StudyOverview(Scene):
     def construct(self):
         self.camera.background_color = BG
-        heading(self, 'DREAMER 4  /  DM CONTROL', 'Устойчивость визуального агента',
-                'Ball-in-Cup Catch  •  970 эпизодов  •  10 начальных состояний на условие')
+        heading(self, 'Устойчивость Dreamer 4', '970 эпизодов Ball-in-Cup Catch')
         rows = {r['key']: r for r in json.loads((ROOT / 'results/extended/summary.json').read_text())}
         base = rows['phase3/history/clean/0']['mean']
+        checks = json.loads((ROOT / 'results/extended/primary_comparisons.json').read_text())
+        significant = sum(item['p_holm_primary'] <= .05 for item in checks)
         settings = [
             ('Задержка кадра', '160 мс', 'observation_delay/4'),
             ('Пропуск кадра', '50 %', 'dropout/0.5'),
@@ -63,21 +60,16 @@ class StudyOverview(Scene):
             y = (1.05, -.74)[index // 3]
             mean = rows[f'phase3/history/{key}']['mean']
             ratio = mean / base
-            color = ORANGE if ratio < .4 else BLUE if ratio < .7 else CYAN
             self.add(panel(4.12, 1.52, at(x, y)))
             self.add(label(name, 20, WHITE, True).move_to(at(x - 1.78, y + .42), aligned_edge=LEFT))
             self.add(label(setting, 18, MUTED).move_to(at(x + 1.76, y + .42), aligned_edge=RIGHT))
-            self.add(label(f'{ratio:.0%}', 36, color, True).move_to(at(x - 1.78, y - .1), aligned_edge=LEFT))
-            self.add(label(f'{mean:.1f} / {base:.1f}'.replace('.', ','), 18, MUTED).move_to(at(x + 1.76, y - .15), aligned_edge=RIGHT))
-            origin = at(x - 1.78, y - .49)
-            self.add(Line(origin, origin + 3.56 * RIGHT, stroke_width=6, color='#334862'))
-            self.add(Line(origin, origin + 3.56 * ratio * RIGHT, stroke_width=6, color=color))
-        self.add(label('Средняя награда RL с историей, доля от чистого режима', 19, MUTED)
-                 .move_to(at(-6.44, -2.02), aligned_edge=LEFT))
-        self.add(panel(12.88, 1.02, at(0, -2.92)))
-        self.add(label('0 / 24', 33, CYAN, True).move_to(at(-6.15, -2.92), aligned_edge=LEFT))
-        self.add(label('значимых сравнений после поправки Холма', 24, WHITE)
-                 .move_to(at(-4.4, -2.92), aligned_edge=LEFT))
+            self.add(label(f'{ratio:.0%}', 36, WHITE, True)
+                     .move_to(at(x - 1.78, y - .18), aligned_edge=LEFT))
+        baseline = f'{base:.1f}'.replace('.', ',')
+        self.add(label(f'Доля чистой награды RL с историей ({baseline})', 19, MUTED)
+                 .move_to(at(-6.48, -1.95), aligned_edge=LEFT))
+        self.add(label(f'{significant} из {len(checks)} значимых сравнений после поправки Холма', 24, WHITE)
+                 .move_to(at(-6.48, -2.91), aligned_edge=LEFT))
         self.wait(.1)
 
 
@@ -92,17 +84,18 @@ class Generation(Scene):
         seed = data['selected'][self.case]
         metrics = next(row for row in data['cases'] if row['seed'] == seed)
         title = 'Типичный прогноз' if self.case == 'typical' else 'Прогноз с наибольшей ошибкой'
-        heading(self, 'DREAMER 4  /  ПРОГНОЗ БЕЗ НОВЫХ КАДРОВ', title,
-                f'Seed {seed}  •  Вход: {context} кадра  •  Горизонт: {data["forecast_decisions"]} решений')
-        axes = [(-4.3, 'Кадр из MuJoCo', CYAN), (0, 'Кадр из латента модели', BLUE),
+        heading(self, title, f'Seed {seed}, прогноз на {data["forecast_decisions"]} решений по {context} кадрам')
+        axes = [(-4.3, 'MuJoCo', CYAN), (0, 'Прогноз', BLUE),
                 (4.3, 'Абсолютная ошибка ×4', ORANGE)]
         for x, name, color in axes:
             self.add(panel(4.1, 4.03, at(x, -.08)))
             self.add(label(name, 22, color, True).move_to(at(x, 1.62)))
-        self.add(label(f'MAE прогноза  {metrics["rgb_mae"]:.4f}    /    '
-                       f'MAE реконструкции  {metrics["reconstruction_rgb_mae"]:.4f}    /    '
-                       f'MAE удержания  {metrics["last_frame_rgb_mae"]:.4f}', 21, MUTED)
-                 .move_to(at(0, -3.48)))
+        scores = ', '.join(
+            f'{term} {metrics[key]:.4f}'.replace('.', ',')
+            for term, key in [('прогноз', 'rgb_mae'), ('реконструкция', 'reconstruction_rgb_mae'),
+                              ('удержание', 'last_frame_rgb_mae')]
+        )
+        self.add(label(f'Средняя MAE: {scores}', 21, MUTED).move_to(at(0, -3.48)))
         with np.load(folder / 'frames.npz') as data_file:
             frames = data_file[f'{self.case}_frames']
             prediction = data_file[f'{self.case}_prediction']
@@ -122,13 +115,14 @@ class Generation(Scene):
             self.wait(.22)
             self.remove(*card)
         for k, image in enumerate(prediction):
+            error = f'{metrics["rgb_mae_per_step"][k]:.4f}'.replace('.', ',')
             card = display(frames[context + k], image,
-                           f'+{(k + 1) * data["decision_ms"]} мс  /  MAE кадра {metrics["rgb_mae_per_step"][k]:.4f}')
+                           f'Через {(k + 1) * data["decision_ms"]} мс, MAE {error}')
             self.wait(.17 if k < len(prediction) - 1 else .9)
             self.remove(*card)
         k = int(np.argmax(metrics['rgb_mae_per_step']))
         display(frames[context + k], prediction[k],
-                f'Наибольшая ошибка кадра  /  +{(k + 1) * data["decision_ms"]} мс')
+                f'Пик ошибки через {(k + 1) * data["decision_ms"]} мс')
         self.wait(1.35)
 
 
